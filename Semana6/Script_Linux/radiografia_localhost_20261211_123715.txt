@@ -1,0 +1,87 @@
+Radiografía de procesos · localhost · 2026-12-11 12:37
+
+=== 1 · Tablero por estado ===
+Total de procesos: 271
+Procesos por estado:
+  R  Ejecución/listo             1
+  S  Sueño interrumpible         180
+  D  Sueño no interrumpible      0
+  T  Detenido                     0
+  Z  Zombi                        0
+  I  Inactivo (I)                 90
+→ Sección 1: OK
+
+=== 2 · Procesos por dueño ===
+    164 root
+     97 xaviii
+      2 dbus
+      2 avahi
+      1 sssd
+      1 rtkit
+      1 polkitd
+      1 libstor+
+      1 colord
+      1 chrony
+→ Sección 2: OK
+
+=== 3 · Los que más consumen ===
+Cinco procesos con mayor consumo de CPU (%):
+  PID: 4583    Usuario: xaviii       CPU:    98.1%  Nombre: Isolated
+  PID: 4315    Usuario: xaviii       CPU:    35.6%  Nombre: firefox
+  PID: 3205    Usuario: xaviii       CPU:     6.2%  Nombre: gnome-shell
+  PID: 2567    Usuario: root         CPU:     5.6%  Nombre: packagekitd
+  PID: 5113    Usuario: xaviii       CPU:     3.5%  Nombre: ptyxis
+
+Cinco procesos con mayor uso de memoria (%):
+  PID: 4583    Usuario: xaviii       MEM:    18.6%  Nombre: Isolated
+  PID: 4315    Usuario: xaviii       MEM:    13.3%  Nombre: firefox
+  PID: 3205    Usuario: xaviii       MEM:     6.3%  Nombre: gnome-shell
+  PID: 2567    Usuario: root         MEM:     4.2%  Nombre: packagekitd
+  PID: 5113    Usuario: xaviii       MEM:     3.9%  Nombre: ptyxis
+→ Sección 3: OK
+
+=== 4 · Zombis y su padre (umbral: 1) ===
+Procesos zombi encontrados: 0
+No se encontraron procesos zombi.
+→ Sección 4: OK
+
+=== 5 · Platos de la casa (servicios) ===
+Servicios en marcha: 35
+  accounts-daemon.service
+  alsa-state.service
+  atd.service
+  auditd.service
+  avahi-daemon.service
+  chronyd.service
+  colord.service
+  crond.service
+  cups.service
+  dbus-broker.service
+Servicios fallidos:
+  mcelog.service
+→ Sección 5: ALERTA
+
+=== 6 · Agenda del gerente (temporizadores) ===
+Próximos temporizadores de systemd (máximo 10):
+Fri 2026-12-11 12:45:02 -05      7min -                           - systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Fri 2026-12-11 12:45:24 -05      8min Wed 2026-12-09 11:26:14 -05 - plocate-updatedb.timer       plocate-updatedb.service
+Fri 2026-12-11 12:51:35 -05     14min Wed 2026-12-09 12:24:27 -05 - fwupd-refresh.timer          fwupd-refresh.service
+Fri 2026-12-11 13:21:11 -05     43min Wed 2026-12-09 11:26:32 -05 - logrotate.timer              logrotate.service
+Fri 2026-12-11 13:24:09 -05     46min -                           - dnf-makecache.timer          dnf-makecache.service
+Sun 2026-12-13 01:00:00 -05 1 day 12h Wed 2026-12-09 11:20:23 -05 - raid-check.timer             raid-check.service
+Mon 2026-12-14 01:20:05 -05    2 days Wed 2026-12-09 11:32:53 -05 - fstrim.timer                 fstrim.service
+
+Crontab del usuario:
+No hay tareas programadas en el crontab del usuario (o no existe).
+→ Sección 6: OK
+
+=== 7 · Veredicto ===
+Sección 1: OK
+Sección 2: OK
+Sección 3: OK
+Sección 4: OK
+Sección 5: ALERTA
+Sección 6: OK
+VEREDICTO GENERAL: ALERTA (1 sección/es con alerta)
+
+Informe guardado en: radiografia_localhost_20261211_123715.txt
