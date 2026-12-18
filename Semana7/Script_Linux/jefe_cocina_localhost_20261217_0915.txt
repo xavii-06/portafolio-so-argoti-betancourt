@@ -1,0 +1,63 @@
+Informe del jefe de cocina · localhost · 2026-12-17 09:15 · muestra: muestras_jefe_linux.txt
+
+=== 1 · Cores y SMT (CPU lógicas) ===
+CPU lógicas: 4
+Cores físicos: 2
+SMT: sí (2 hilos de hardware por core)
+→ Sección 1: OK
+
+=== 2 · Carga frente a CPU lógicas (umbral: 1.0 por CPU) ===
+Carga de 1 minuto:  5.12
+Carga de 5 minutos: 3.40
+Carga de 15 minutos: 2.01
+Tareas en ejecución/total: 6/812
+Carga por CPU lógica: 1.28
+La carga de 1 minuto supera el umbral permitido.
+→ Sección 2: ALERTA
+
+=== 3 · Los 5 procesos con más hilos ===
+PID      HILOS    PROCESO
+2104     47       firefox
+2190     23       Isolated Web Co
+2236     21       Isolated Web Co
+1415     20       gnome-shell
+2301     12       Socket Process
+Total: 42 procesos y 200 hilos
+→ Sección 3: OK
+
+=== 4 · Los 5 con más cambios de contexto involuntarios ===
+PID      PROCESO            VOLUNTARIOS     INVOLUNTARIOS   CAUSA
+1415     gnome-shell        384120          21455           E/S o espera
+2104     firefox            98211           13402           E/S o espera
+2190     Isolated_Web_Co    45120           9870            E/S o espera
+2655     cc1                41              6211            cálculo
+2661     cc1                37              5980            cálculo
+→ Sección 4: OK
+
+=== 5 · Procesos con prioridad distinta de la normal ===
+PID      NICE     CLASE    HILOS    PROCESO
+18       -        FF       1        migration/0
+19       -        FF       1        idle_inject/0
+23       -        FF       1        migration/1
+29       -        FF       1        migration/2
+35       -        FF       1        migration/3
+41       -20      TS       1        kworker/0:0H-kblockd
+790      -10      TS       2        auditd
+1461     -11      TS       5        wireplumber
+2690     10       TS       1        dnf
+2714     19       TS       1        updatedb
+Nice menor que 0 (más urgentes): 3
+Nice mayor que 0 (menos urgentes): 2
+Procesos de tiempo real: 5
+→ Sección 5: OK
+
+=== 6 · Veredicto ===
+Sección 1: OK
+Sección 2: ALERTA
+Sección 3: OK
+Sección 4: OK
+Sección 5: OK
+VEREDICTO FINAL: ALERTA
+Código de salida: 1
+
+Informe guardado en: jefe_cocina_localhost_20261217_0915.txt
