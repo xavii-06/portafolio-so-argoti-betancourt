@@ -1,0 +1,28 @@
+== 1 · Lista de tareas ==
+Tareas leídas: 5
+
+== 2 · Lanzamiento (Start-Process llama a CreateProcess por cada una) ==
+[1] PID 13148 PPID 23212 Start-Sleep -Seconds 2
+[2] PID 18456 PPID 23212 Get-ChildItem $env:WINDIR | Out-Null
+[3] PID 2560 PPID 23212 Get-Process -Id $PID | Out-Null
+[4] PID 27352 PPID 23212 Get-Item C:\carpeta\que\no\existe
+[5] PID 2976 PPID 23212 Start-Sleep -Seconds 1; exit 3
+
+== 3 · Espera y códigos de salida ==
+[2] PID 18456 terminó con código 0
+[3] PID 2560 terminó con código 0
+[31;1mGet-Item: [31;1mNo se encuentra la ruta de acceso 'C:\carpeta\que\no\existe' porque no existe.[0m
+[4] PID 27352 terminó con código 1
+[5] PID 2976 terminó con código 3
+[1] PID 13148 terminó con código 0
+
+== 4 · Resumen ==
+N    PID      CÓDIGO   DURACIÓN   TAREA
+---  -------  ------   --------   -----
+1    13148    0        2,8s       Start-Sleep -Seconds 2
+2    18456    0        0,8s       Get-ChildItem $env:WINDIR | Out-Null
+3    2560     0        0,8s       Get-Process -Id $PID | Out-Null
+4    27352    1        1,0s       Get-Item C:\carpeta\que\no\existe
+5    2976     3        1,9s       Start-Sleep -Seconds 1; exit 3
+
+VEREDICTO: FALLA (2 de 5 tareas terminaron con código distinto de 0)
